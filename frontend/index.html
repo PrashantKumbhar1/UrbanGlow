@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>URBANGLOW — Luxury Beyond Style</title>
+  <meta name="description" content="URBANGLOW is a luxury salon & hair academy offering premium styling, transformations, and professional courses. Experience luxury beyond style." />
+
+  <!-- Preconnect for performance -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <!-- Premium Typography -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Montserrat:wght@200;300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- Three.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+
+  <!-- Favicon (gold diamond) -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💎</text></svg>" />
+</head>
+<body>
+
+  <!-- ========== CUSTOM CURSOR ========== -->
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-outline" id="cursorOutline"></div>
+
+  <!-- ========== PRELOADER ========== -->
+  <div class="preloader" id="preloader">
+    <div class="preloader__inner">
+      <div class="preloader__gold-line"></div>
+      <h1 class="preloader__brand">URBANGLOW</h1>
+      <p class="preloader__tagline">Luxury Beyond Style</p>
+      <div class="preloader__progress">
+        <div class="preloader__progress-bar" id="preloaderBar"></div>
+      </div>
+      <span class="preloader__percent" id="preloaderPercent">0%</span>
+    </div>
+  </div>
+
+  <!-- ========== 3D CANVAS BACKGROUND ========== -->
+  <canvas id="bgCanvas"></canvas>
+
+  <!-- ========== NAVIGATION ========== -->
+  <nav class="nav" id="mainNav">
+    <div class="nav__container">
+      <a href="#" class="nav__logo">
+        <span class="nav__logo-text">URBAN</span><span class="nav__logo-gold">GLOW</span>
+      </a>
+      <ul class="nav__links" id="navLinks">
+        <li><a href="#services" class="nav__link" data-magnetic>Services</a></li>
+        <li><a href="#transformations" class="nav__link" data-magnetic>Transformations</a></li>
+        <li><a href="#booking" class="nav__link" data-magnetic>Book Now</a></li>
+        <li><a href="#academy" class="nav__link" data-magnetic>Academy</a></li>
+        <li><a href="#membership" class="nav__link" data-magnetic>Membership</a></li>
+        <li><a href="#gallery" class="nav__link" data-magnetic>Gallery</a></li>
+        <li><a href="#contact" class="nav__link" data-magnetic>Contact</a></li>
+      </ul>
+      <a href="#booking" class="nav__cta" data-magnetic>
+        <span>Reserve</span>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M1 8h14M9 2l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <button class="nav__burger" id="navBurger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ========== MOBILE MENU ========== -->
+  <div class="mobile-menu" id="mobileMenu">
+    <div class="mobile-menu__bg"></div>
+    <div class="mobile-menu__content">
+      <ul class="mobile-menu__links">
+        <li><a href="#services" class="mobile-menu__link">Services</a></li>
+        <li><a href="#transformations" class="mobile-menu__link">Transformations</a></li>
+        <li><a href="#booking" class="mobile-menu__link">Book Now</a></li>
+        <li><a href="#academy" class="mobile-menu__link">Academy</a></li>
+        <li><a href="#membership" class="mobile-menu__link">Membership</a></li>
+        <li><a href="#gallery" class="mobile-menu__link">Gallery</a></li>
+        <li><a href="#contact" class="mobile-menu__link">Contact</a></li>
+      </ul>
+      <div class="mobile-menu__footer">
+        <p>URBANGLOW &copy; 2024</p>
+        <div class="mobile-menu__socials">
+          <a href="#">IG</a>
+          <a href="#">FB</a>
+          <a href="#">YT</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== 1. HERO SECTION ========== -->
+  <section class="hero" id="hero">
+    <div class="hero__overlay"></div>
+    <div class="hero__content">
+      <div class="hero__subtitle-wrap">
+        <span class="hero__subtitle">EST. 2019 — LUXURY SALON &amp; ACADEMY</span>
+      </div>
+      <h1 class="hero__title">
+        <span class="hero__title-line"><span class="hero__title-word">URBAN</span><span class="hero__title-word hero__title-word--gold">GLOW</span></span>
+      </h1>
+      <div class="hero__tagline-wrap">
+        <p class="hero__tagline">Luxury Beyond Style</p>
+      </div>
+      <div class="hero__divider">
+        <span class="hero__divider-line"></span>
+        <span class="hero__divider-diamond">◆</span>
+        <span class="hero__divider-line"></span>
+      </div>
+      <p class="hero__description">Where artistry meets elegance. Experience world-class hair styling, premium beauty treatments, and professional academy training — all under one luxurious roof.</p>
+      <div class="hero__actions">
+        <a href="#booking" class="btn btn--primary" data-magnetic>
+          <span class="btn__text">Book Your Experience</span>
+          <span class="btn__icon">→</span>
+          <span class="btn__bg"></span>
+        </a>
+        <a href="#services" class="btn btn--outline" data-magnetic>
+          <span class="btn__text">Explore Services</span>
+          <span class="btn__bg"></span>
+        </a>
+      </div>
+      <div class="hero__stats">
+        <div class="hero__stat">
+          <span class="hero__stat-number" data-count="5000">0</span><span class="hero__stat-plus">+</span>
+          <span class="hero__stat-label">Happy Clients</span>
+        </div>
+        <div class="hero__stat-divider"></div>
+        <div class="hero__stat">
+          <span class="hero__stat-number" data-count="12">0</span><span class="hero__stat-plus">+</span>
+          <span class="hero__stat-label">Expert Stylists</span>
+        </div>
+        <div class="hero__stat-divider"></div>
+        <div class="hero__stat">
+          <span class="hero__stat-number" data-count="500">0</span><span class="hero__stat-plus">+</span>
+          <span class="hero__stat-label">Academy Graduates</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 2. BRAND STATEMENT ========== -->
+  <section class="brand" id="brand">
+    <div class="container">
+      <div class="brand__content">
+        <span class="section-label">Our Philosophy</span>
+        <h2 class="brand__heading" data-split>
+          We don't just style hair.<br/>
+          <span class="gold-text">We craft confidence.</span>
+        </h2>
+        <div class="brand__divider">
+          <span class="brand__divider-line"></span>
+        </div>
+        <p class="brand__text">
+          At URBANGLOW, every visit is a luxury experience designed to transform not just your look, but how you feel. Our master stylists combine international techniques with artistic vision, creating looks that are uniquely, undeniably you.
+        </p>
+        <div class="brand__features">
+          <div class="brand__feature" data-reveal>
+            <div class="brand__feature-icon">✦</div>
+            <h4>Master Artistry</h4>
+            <p>Internationally trained stylists with 10+ years of expertise</p>
+          </div>
+          <div class="brand__feature" data-reveal>
+            <div class="brand__feature-icon">✦</div>
+            <h4>Premium Products</h4>
+            <p>Exclusively using Kérastase, Olaplex & luxury formulations</p>
+          </div>
+          <div class="brand__feature" data-reveal>
+            <div class="brand__feature-icon">✦</div>
+            <h4>Bespoke Experience</h4>
+            <p>Every service is tailored to your unique style & personality</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 3. SIGNATURE SERVICES ========== -->
+  <section class="services" id="services">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">What We Offer</span>
+        <h2 class="section-title">Signature <span class="gold-text">Services</span></h2>
+        <p class="section-subtitle">Curated luxury experiences designed to elevate your beauty</p>
+      </div>
+      <div class="services__grid">
+
+        <div class="service-card" data-reveal>
+          <div class="service-card__image">
+            <div class="service-card__image-bg" style="background: linear-gradient(135deg, #2C1810 0%, #1A0F0A 50%, #0D0705 100%);"></div>
+            <div class="service-card__image-overlay"></div>
+            <div class="service-card__image-icon">✂</div>
+          </div>
+          <div class="service-card__content">
+            <h3 class="service-card__title">Precision Haircuts</h3>
+            <p class="service-card__desc">Bespoke cuts crafted by master stylists using precision techniques from London & Milan academies.</p>
+            <div class="service-card__price">
+              <span class="service-card__price-from">Starting from</span>
+              <span class="service-card__price-value">₹1,500</span>
+            </div>
+            <a href="#booking" class="service-card__link" data-magnetic>Book Now <span>→</span></a>
+          </div>
+        </div>
+
+        <div class="service-card" data-reveal>
+          <div class="service-card__image">
+            <div class="service-card__image-bg" style="background: linear-gradient(135deg, #1A1025 0%, #0F0A15 50%, #050308 100%);"></div>
+            <div class="service-card__image-overlay"></div>
+            <div class="service-card__image-icon">🎨</div>
+          </div>
+          <div class="service-card__content">
+            <h3 class="service-card__title">Luxury Colouring</h3>
+            <p class="service-card__desc">Balayage, highlights, ombré & fashion colours using Schwarzkopf & Wella premium colour systems.</p>
+            <div class="service-card__price">
+              <span class="service-card__price-from">Starting from</span>
+              <span class="service-card__price-value">₹4,000</span>
+            </div>
+            <a href="#booking" class="service-card__link" data-magnetic>Book Now <span>→</span></a>
+          </div>
+        </div>
+
+        <div class="service-card" data-reveal>
+          <div class="service-card__image">
+            <div class="service-card__image-bg" style="background: linear-gradient(135deg, #1A1A0A 0%, #0F0F05 50%, #050502 100%);"></div>
+            <div class="service-card__image-overlay"></div>
+            <div class="service-card__image-icon">💆</div>
+          </div>
+          <div class="service-card__content">
+            <h3 class="service-card__title">Keratin & Smoothening</h3>
+            <p class="service-card__desc">Brazilian Blowout, Keratin Complex & Cysteine treatments for silky, frizz-free perfection.</p>
+            <div class="service-card__price">
+              <span class="service-card__price-from">Starting from</span>
+              <span class="service-card__price-value">₹6,000</span>
+            </div>
+            <a href="#booking" class="service-card__link" data-magnetic>Book Now <span>→</span></a>
+          </div>
+        </div>
+
+        <div class="service-card" data-reveal>
+          <div class="service-card__image">
+            <div class="service-card__image-bg" style="background: linear-gradient(135deg, #1A0A15 0%, #0F0510 50%, #050208 100%);"></div>
+            <div class="service-card__image-overlay"></div>
+            <div class="service-card__image-icon">💅</div>
+          </div>
+          <div class="service-card__content">
+            <h3 class="service-card__title">Bridal & Occasion</h3>
+            <p class="service-card__desc">Complete bridal packages including hair, makeup, draping & trial sessions with our senior artists.</p>
+            <div class="service-card__price">
+              <span class="service-card__price-from">Starting from</span>
+              <span class="service-card__price-value">₹15,000</span>
+            </div>
+            <a href="#booking" class="service-card__link" data-magnetic>Book Now <span>→</span></a>
+          </div>
+        </div>
+
+        <div class="service-card" data-reveal>
+          <div class="service-card__image">
+            <div class="service-card__image-bg" style="background: linear-gradient(135deg, #0A1A1A 0%, #050F0F 50%, #020808 100%);"></div>
+            <div class="service-card__image-overlay"></div>
+            <div class="service-card__image-icon">🧖</div>
+          </div>
+          <div class="service-card__content">
+            <h3 class="service-card__title">Spa & Treatments</h3>
+            <p class="service-card__desc">Deep conditioning, scalp therapy, hair botox & luxury spa rituals with Kérastase Chronologiste.</p>
+            <div class="service-card__price">
+              <span class="service-card__price-from">Starting from</span>
+              <span class="service-card__price-value">₹2,500</span>
+            </div>
+            <a href="#booking" class="service-card__link" data-magnetic>Book Now <span>→</span></a>
+          </div>
+        </div>
+
+        <div class="service-card" data-reveal>
+          <div class="service-card__image">
+            <div class="service-card__image-bg" style="background: linear-gradient(135deg, #1A150A 0%, #0F0D05 50%, #080602 100%);"></div>
+            <div class="service-card__image-overlay"></div>
+            <div class="service-card__image-icon">👑</div>
+          </div>
+          <div class="service-card__content">
+            <h3 class="service-card__title">Men's Luxury Grooming</h3>
+            <p class="service-card__desc">Premium men's cuts, beard sculpting, hot towel shave & grooming packages in our private lounge.</p>
+            <div class="service-card__price">
+              <span class="service-card__price-from">Starting from</span>
+              <span class="service-card__price-value">₹1,200</span>
+            </div>
+            <a href="#booking" class="service-card__link" data-magnetic>Book Now <span>→</span></a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 4. BEFORE/AFTER TRANSFORMATIONS ========== -->
+  <section class="transformations" id="transformations">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Real Results</span>
+        <h2 class="section-title">Stunning <span class="gold-text">Transformations</span></h2>
+        <p class="section-subtitle">Drag the slider to reveal the magic of our master stylists</p>
+      </div>
+      <div class="transform__sliders">
+        <div class="transform-slider" data-reveal>
+          <div class="transform-slider__container" id="slider1">
+            <div class="transform-slider__before" style="background: linear-gradient(180deg, #3D2B1F 0%, #2C1810 50%, #1A0F0A 100%);">
+              <div class="transform-slider__label transform-slider__label--before">Before</div>
+              <div class="transform-slider__placeholder">
+                <span>Damaged & Frizzy</span>
+              </div>
+            </div>
+            <div class="transform-slider__after" style="background: linear-gradient(180deg, #D4AF37 0%, #8B6914 50%, #3D2F0E 100%);">
+              <div class="transform-slider__label transform-slider__label--after">After</div>
+              <div class="transform-slider__placeholder">
+                <span>Silky Balayage</span>
+              </div>
+            </div>
+            <div class="transform-slider__handle">
+              <div class="transform-slider__handle-line"></div>
+              <div class="transform-slider__handle-circle">
+                <span>◆</span>
+              </div>
+              <div class="transform-slider__handle-line"></div>
+            </div>
+          </div>
+          <div class="transform-slider__info">
+            <h4>Balayage Transformation</h4>
+            <p>Stylist: Priya Sharma · Duration: 4 hours</p>
+          </div>
+        </div>
+        <div class="transform-slider" data-reveal>
+          <div class="transform-slider__container" id="slider2">
+            <div class="transform-slider__before" style="background: linear-gradient(180deg, #2C2C2C 0%, #1A1A1A 50%, #0D0D0D 100%);">
+              <div class="transform-slider__label transform-slider__label--before">Before</div>
+              <div class="transform-slider__placeholder">
+                <span>Dull & Lifeless</span>
+              </div>
+            </div>
+            <div class="transform-slider__after" style="background: linear-gradient(180deg, #B76E79 0%, #8B4D56 50%, #5C2D35 100%);">
+              <div class="transform-slider__label transform-slider__label--after">After</div>
+              <div class="transform-slider__placeholder">
+                <span>Rose Gold Glow</span>
+              </div>
+            </div>
+            <div class="transform-slider__handle">
+              <div class="transform-slider__handle-line"></div>
+              <div class="transform-slider__handle-circle">
+                <span>◆</span>
+              </div>
+              <div class="transform-slider__handle-line"></div>
+            </div>
+          </div>
+          <div class="transform-slider__info">
+            <h4>Colour Correction</h4>
+            <p>Stylist: Arjun Mehta · Duration: 5 hours</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 5. LUXURY BOOKING EXPERIENCE ========== -->
+  <section class="booking" id="booking">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Reserve Your Slot</span>
+        <h2 class="section-title">Book Your <span class="gold-text">Experience</span></h2>
+        <p class="section-subtitle">A seamless booking journey, crafted with the same precision as our services</p>
+      </div>
+      <div class="booking__panel glass-panel">
+        <!-- Progress Steps -->
+        <div class="booking__steps-nav">
+          <div class="booking__step-indicator active" data-step="1">
+            <span class="booking__step-num">01</span>
+            <span class="booking__step-name">Service</span>
+          </div>
+          <div class="booking__step-line"></div>
+          <div class="booking__step-indicator" data-step="2">
+            <span class="booking__step-num">02</span>
+            <span class="booking__step-name">Stylist</span>
+          </div>
+          <div class="booking__step-line"></div>
+          <div class="booking__step-indicator" data-step="3">
+            <span class="booking__step-num">03</span>
+            <span class="booking__step-name">Schedule</span>
+          </div>
+          <div class="booking__step-line"></div>
+          <div class="booking__step-indicator" data-step="4">
+            <span class="booking__step-num">04</span>
+            <span class="booking__step-name">Confirm</span>
+          </div>
+        </div>
+
+        <!-- Step 1: Select Service -->
+        <div class="booking__step active" id="bookingStep1">
+          <h3 class="booking__step-title">Select Your Service</h3>
+          <div class="booking__services-grid">
+            <label class="booking__service-option">
+              <input type="radio" name="service" value="haircut" data-price="1500" data-name="Precision Haircut" />
+              <div class="booking__service-card">
+                <span class="booking__service-icon">✂</span>
+                <span class="booking__service-name">Precision Haircut</span>
+                <span class="booking__service-price">₹1,500</span>
+              </div>
+            </label>
+            <label class="booking__service-option">
+              <input type="radio" name="service" value="colour" data-price="4000" data-name="Luxury Colouring" />
+              <div class="booking__service-card">
+                <span class="booking__service-icon">🎨</span>
+                <span class="booking__service-name">Luxury Colouring</span>
+                <span class="booking__service-price">₹4,000</span>
+              </div>
+            </label>
+            <label class="booking__service-option">
+              <input type="radio" name="service" value="keratin" data-price="6000" data-name="Keratin Treatment" />
+              <div class="booking__service-card">
+                <span class="booking__service-icon">💆</span>
+                <span class="booking__service-name">Keratin Treatment</span>
+                <span class="booking__service-price">₹6,000</span>
+              </div>
+            </label>
+            <label class="booking__service-option">
+              <input type="radio" name="service" value="bridal" data-price="15000" data-name="Bridal Package" />
+              <div class="booking__service-card">
+                <span class="booking__service-icon">👑</span>
+                <span class="booking__service-name">Bridal Package</span>
+                <span class="booking__service-price">₹15,000</span>
+              </div>
+            </label>
+            <label class="booking__service-option">
+              <input type="radio" name="service" value="spa" data-price="2500" data-name="Hair Spa Ritual" />
+              <div class="booking__service-card">
+                <span class="booking__service-icon">🧖</span>
+                <span class="booking__service-name">Hair Spa Ritual</span>
+                <span class="booking__service-price">₹2,500</span>
+              </div>
+            </label>
+            <label class="booking__service-option">
+              <input type="radio" name="service" value="grooming" data-price="1200" data-name="Men's Grooming" />
+              <div class="booking__service-card">
+                <span class="booking__service-icon">🧔</span>
+                <span class="booking__service-name">Men's Grooming</span>
+                <span class="booking__service-price">₹1,200</span>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Step 2: Choose Stylist -->
+        <div class="booking__step" id="bookingStep2">
+          <h3 class="booking__step-title">Choose Your Stylist</h3>
+          <div class="booking__stylists-grid">
+            <label class="booking__stylist-option">
+              <input type="radio" name="stylist" value="priya" data-name="Priya Sharma" />
+              <div class="booking__stylist-card">
+                <div class="booking__stylist-avatar" style="background: linear-gradient(135deg, #D4AF37, #8B6914);">
+                  <span>PS</span>
+                </div>
+                <h4>Priya Sharma</h4>
+                <span class="booking__stylist-role">Senior Stylist</span>
+                <span class="booking__stylist-exp">12 Years Experience</span>
+                <div class="booking__stylist-rating">★★★★★</div>
+              </div>
+            </label>
+            <label class="booking__stylist-option">
+              <input type="radio" name="stylist" value="arjun" data-name="Arjun Mehta" />
+              <div class="booking__stylist-card">
+                <div class="booking__stylist-avatar" style="background: linear-gradient(135deg, #B76E79, #8B4D56);">
+                  <span>AM</span>
+                </div>
+                <h4>Arjun Mehta</h4>
+                <span class="booking__stylist-role">Creative Director</span>
+                <span class="booking__stylist-exp">15 Years Experience</span>
+                <div class="booking__stylist-rating">★★★★★</div>
+              </div>
+            </label>
+            <label class="booking__stylist-option">
+              <input type="radio" name="stylist" value="nisha" data-name="Nisha Kapoor" />
+              <div class="booking__stylist-card">
+                <div class="booking__stylist-avatar" style="background: linear-gradient(135deg, #C9A84C, #7A6530);">
+                  <span>NK</span>
+                </div>
+                <h4>Nisha Kapoor</h4>
+                <span class="booking__stylist-role">Colour Specialist</span>
+                <span class="booking__stylist-exp">10 Years Experience</span>
+                <div class="booking__stylist-rating">★★★★★</div>
+              </div>
+            </label>
+            <label class="booking__stylist-option">
+              <input type="radio" name="stylist" value="rahul" data-name="Rahul Verma" />
+              <div class="booking__stylist-card">
+                <div class="booking__stylist-avatar" style="background: linear-gradient(135deg, #A0522D, #6B3A1F);">
+                  <span>RV</span>
+                </div>
+                <h4>Rahul Verma</h4>
+                <span class="booking__stylist-role">Men's Grooming Expert</span>
+                <span class="booking__stylist-exp">8 Years Experience</span>
+                <div class="booking__stylist-rating">★★★★☆</div>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Step 3: Select Date & Time -->
+        <div class="booking__step" id="bookingStep3">
+          <h3 class="booking__step-title">Pick Your Date &amp; Time</h3>
+          <div class="booking__schedule">
+            <div class="booking__dates">
+              <h4 class="booking__schedule-label">Select Date</h4>
+              <div class="booking__dates-grid" id="datesGrid">
+                <!-- Generated by JS -->
+              </div>
+            </div>
+            <div class="booking__times">
+              <h4 class="booking__schedule-label">Available Slots</h4>
+              <div class="booking__times-grid" id="timesGrid">
+                <label class="booking__time-option">
+                  <input type="radio" name="time" value="10:00 AM" />
+                  <div class="booking__time-card">10:00 AM</div>
+                </label>
+                <label class="booking__time-option">
+                  <input type="radio" name="time" value="11:00 AM" />
+                  <div class="booking__time-card">11:00 AM</div>
+                </label>
+                <label class="booking__time-option">
+                  <input type="radio" name="time" value="12:00 PM" />
+                  <div class="booking__time-card">12:00 PM</div>
+                </label>
+                <label class="booking__time-option">
+                  <input type="radio" name="time" value="01:00 PM" />
+                  <div class="booking__time-card">01:00 PM</div>
+                </label>
+                <label class="booking__time-option">
+                  <input type="radio" name="time" value="02:00 PM" />
+                  <div class="booking__time-card">02:00 PM</div>
+                </label>
+                <label class="booking__time-option">
+                  <input type="radio" name="time" value="03:00 PM" />
+                  <div class="booking__time-card">03:00 PM</div>
+                </label>
+                <label class="booking__time-option">
+                  <input type="radio" name="time" value="04:00 PM" />
+                  <div class="booking__time-card">04:00 PM</div>
+                </label>
+                <label class="booking__time-option">
+                  <input type="radio" name="time" value="05:00 PM" />
+                  <div class="booking__time-card">05:00 PM</div>
+                </label>
+                <label class="booking__time-option booked">
+                  <input type="radio" name="time" value="06:00 PM" disabled />
+                  <div class="booking__time-card">06:00 PM <small>Booked</small></div>
+                </label>
+                <label class="booking__time-option">
+                  <input type="radio" name="time" value="07:00 PM" />
+                  <div class="booking__time-card">07:00 PM</div>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 4: Confirm -->
+        <div class="booking__step" id="bookingStep4">
+          <h3 class="booking__step-title">Confirm Your Booking</h3>
+          <div class="booking__summary glass-panel-inner">
+            <div class="booking__summary-header">
+              <span class="booking__summary-icon">✦</span>
+              <h4>Booking Summary</h4>
+            </div>
+            <div class="booking__summary-row">
+              <span>Service</span>
+              <span id="summaryService">—</span>
+            </div>
+            <div class="booking__summary-row">
+              <span>Stylist</span>
+              <span id="summaryStylist">—</span>
+            </div>
+            <div class="booking__summary-row">
+              <span>Date</span>
+              <span id="summaryDate">—</span>
+            </div>
+            <div class="booking__summary-row">
+              <span>Time</span>
+              <span id="summaryTime">—</span>
+            </div>
+            <div class="booking__summary-divider"></div>
+            <div class="booking__summary-row booking__summary-row--total">
+              <span>Total</span>
+              <span id="summaryTotal">₹0</span>
+            </div>
+            <div class="booking__summary-inputs">
+              <input type="text" class="booking__input" placeholder="Your Full Name" id="bookingName" required />
+              <input type="tel" class="booking__input" placeholder="Phone Number" id="bookingPhone" required />
+              <input type="email" class="booking__input" placeholder="Email Address" id="bookingEmail" required />
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 5: Success -->
+        <div class="booking__step" id="bookingStep5">
+          <div class="booking__success">
+            <div class="booking__success-icon">
+              <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
+                <circle cx="40" cy="40" r="38" stroke="#D4AF37" stroke-width="2"/>
+                <path d="M24 40l10 10 22-22" stroke="#D4AF37" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="booking__success-check"/>
+              </svg>
+            </div>
+            <h3>Booking Confirmed!</h3>
+            <p>Thank you for choosing URBANGLOW. You'll receive a confirmation on WhatsApp & Email shortly.</p>
+            <span class="booking__success-id">Booking ID: #UG-<span id="bookingId">00000</span></span>
+          </div>
+        </div>
+
+        <!-- Navigation Buttons -->
+        <div class="booking__nav" id="bookingNav">
+          <button class="btn btn--outline btn--sm" id="bookingPrev" style="visibility: hidden;">
+            <span class="btn__text">← Back</span>
+          </button>
+          <button class="btn btn--primary btn--sm" id="bookingNext">
+            <span class="btn__text">Next →</span>
+            <span class="btn__bg"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 6. HAIR ACADEMY ========== -->
+  <section class="academy" id="academy">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Learn From The Best</span>
+        <h2 class="section-title">URBANGLOW <span class="gold-text">Academy</span></h2>
+        <p class="section-subtitle">Transform your passion into a profession with our internationally accredited courses</p>
+      </div>
+      <div class="academy__grid">
+
+        <div class="academy__card" data-reveal>
+          <div class="academy__card-badge">Popular</div>
+          <div class="academy__card-header">
+            <span class="academy__card-level">Beginner</span>
+            <h3>Foundation Course</h3>
+            <div class="academy__card-price">
+              <span class="academy__card-price-value">₹45,000</span>
+              <span class="academy__card-price-duration">/ 3 Months</span>
+            </div>
+          </div>
+          <div class="academy__card-body">
+            <ul class="academy__card-curriculum">
+              <li>✦ Hair Fundamentals & Theory</li>
+              <li>✦ Basic Cutting Techniques</li>
+              <li>✦ Blow Dry & Styling</li>
+              <li>✦ Introduction to Colouring</li>
+              <li>✦ Client Communication</li>
+              <li>✦ Hygiene & Safety Standards</li>
+              <li>✦ Live Model Practice (20+)</li>
+              <li>✦ Certificate of Completion</li>
+            </ul>
+            <div class="academy__card-seats">
+              <div class="academy__card-seats-bar">
+                <div class="academy__card-seats-fill" style="width: 60%;"></div>
+              </div>
+              <span>6 of 15 seats remaining</span>
+            </div>
+            <a href="#contact" class="btn btn--primary btn--full" data-magnetic>
+              <span class="btn__text">Enroll Now</span>
+              <span class="btn__bg"></span>
+            </a>
+          </div>
+        </div>
+
+        <div class="academy__card academy__card--featured" data-reveal>
+          <div class="academy__card-badge academy__card-badge--gold">Best Value</div>
+          <div class="academy__card-header">
+            <span class="academy__card-level">Professional</span>
+            <h3>Advanced Diploma</h3>
+            <div class="academy__card-price">
+              <span class="academy__card-price-value">₹85,000</span>
+              <span class="academy__card-price-duration">/ 6 Months</span>
+            </div>
+          </div>
+          <div class="academy__card-body">
+            <ul class="academy__card-curriculum">
+              <li>✦ Everything in Foundation</li>
+              <li>✦ Advanced Cutting & Texturing</li>
+              <li>✦ Global Colouring Techniques</li>
+              <li>✦ Balayage & Ombré Mastery</li>
+              <li>✦ Chemical Treatments</li>
+              <li>✦ Bridal & Occasion Styling</li>
+              <li>✦ Business & Salon Management</li>
+              <li>✦ 50+ Live Models</li>
+              <li>✦ Internship Placement</li>
+              <li>✦ Professional Diploma</li>
+            </ul>
+            <div class="academy__card-seats">
+              <div class="academy__card-seats-bar">
+                <div class="academy__card-seats-fill" style="width: 40%;"></div>
+              </div>
+              <span>4 of 10 seats remaining</span>
+            </div>
+            <a href="#contact" class="btn btn--primary btn--full" data-magnetic>
+              <span class="btn__text">Enroll Now</span>
+              <span class="btn__bg"></span>
+            </a>
+          </div>
+        </div>
+
+        <div class="academy__card" data-reveal>
+          <div class="academy__card-badge">Elite</div>
+          <div class="academy__card-header">
+            <span class="academy__card-level">Masterclass</span>
+            <h3>Master Stylist Program</h3>
+            <div class="academy__card-price">
+              <span class="academy__card-price-value">₹1,50,000</span>
+              <span class="academy__card-price-duration">/ 12 Months</span>
+            </div>
+          </div>
+          <div class="academy__card-body">
+            <ul class="academy__card-curriculum">
+              <li>✦ Everything in Advanced</li>
+              <li>✦ Editorial & Fashion Styling</li>
+              <li>✦ Hair Extensions Mastery</li>
+              <li>✦ International Techniques</li>
+              <li>✦ Brand Building & Marketing</li>
+              <li>✦ Photography for Stylists</li>
+              <li>✦ Guest Masterclasses</li>
+              <li>✦ 100+ Live Models</li>
+              <li>✦ Guaranteed Job Placement</li>
+              <li>✦ Master Stylist Certification</li>
+            </ul>
+            <div class="academy__card-seats">
+              <div class="academy__card-seats-bar">
+                <div class="academy__card-seats-fill" style="width: 80%;"></div>
+              </div>
+              <span>2 of 8 seats remaining</span>
+            </div>
+            <a href="#contact" class="btn btn--primary btn--full" data-magnetic>
+              <span class="btn__text">Enroll Now</span>
+              <span class="btn__bg"></span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Trainers -->
+      <div class="academy__trainers">
+        <h3 class="academy__trainers-title">Meet Your <span class="gold-text">Mentors</span></h3>
+        <div class="academy__trainers-grid">
+          <div class="academy__trainer" data-reveal>
+            <div class="academy__trainer-avatar" style="background: linear-gradient(135deg, #D4AF37, #8B6914);">
+              <span>AS</span>
+            </div>
+            <h4>Anita Shetty</h4>
+            <p>Head Trainer · 18 Years · L'Oréal Certified</p>
+          </div>
+          <div class="academy__trainer" data-reveal>
+            <div class="academy__trainer-avatar" style="background: linear-gradient(135deg, #B76E79, #8B4D56);">
+              <span>VK</span>
+            </div>
+            <h4>Vikram Khanna</h4>
+            <p>Creative Director · 20 Years · Vidal Sassoon Academy</p>
+          </div>
+          <div class="academy__trainer" data-reveal>
+            <div class="academy__trainer-avatar" style="background: linear-gradient(135deg, #C9A84C, #7A6530);">
+              <span>MR</span>
+            </div>
+            <h4>Meera Rajput</h4>
+            <p>Colour Expert · 14 Years · Wella Master Colourist</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 7. MEMBERSHIP ========== -->
+  <section class="membership" id="membership">
+  <div class="container">
+
+    <div class="section-header">
+    <span class="section-label">Exclusive Access</span>
+    <h2 class="section-title">Membership <span class="gold-text">Plans</span></h2>
+    <p class="section-subtitle">Unlock privileged access to the URBANGLOW universe</p>
+    </div>
+
+    <div class="membership__toggle">
+    <span class="membership__toggle-label active" data-period="monthly">Monthly</span>
+    <div class="membership__toggle-switch" id="membershipToggle">
+        <div class="membership__toggle-knob"></div>
+    </div>
+    <span class="membership__toggle-label" data-period="annual">
+        Annual <small class="gold-text">Save 20%</small>
+    </span>
+    </div>
+
+    <div class="membership__grid">
+
+    <!-- SILVER -->
+    <div class="membership__card" data-reveal>
+        <div class="membership__card-header">
+        <span class="membership__card-tier">Silver</span>
+        <div class="membership__card-price">
+            <span class="membership__card-currency">₹</span>
+            <span class="membership__card-amount" data-monthly="1499" data-annual="16,499">1,499</span>
+            <span class="membership__card-period">/month</span>
+        </div>
+        </div>
+        <ul class="membership__card-benefits">
+        <li class="included">✓ 5% off all services</li>
+        <li class="included">✓ Standard booking access</li>
+        <li class="included">✓ Free consultation (1/month)</li>
+        <li class="included">✓ Exclusive member offers</li>
+        <li class="not-included">✗ Free hair spa</li>
+        <li class="not-included">✗ Product discounts</li>
+        <li class="not-included">✗ Personal stylist</li>
+        <li class="not-included">✗ VIP lounge access</li>
+        </ul>
+        <a href="#contact" class="btn btn--outline btn--full" data-magnetic>
+        <span class="btn__text">Join Silver</span>
+        </a>
+    </div>
+
+    <!-- GOLD -->
+    <div class="membership__card" data-reveal>
+        <div class="membership__card-header">
+        <span class="membership__card-tier">Gold</span>
+        <div class="membership__card-price">
+            <span class="membership__card-currency">₹</span>
+            <span class="membership__card-amount" data-monthly="2999" data-annual="32,999">2,999</span>
+            <span class="membership__card-period">/month</span>
+        </div>
+        </div>
+        <ul class="membership__card-benefits">
+        <li class="included">✓ 10% off all services</li>
+        <li class="included">✓ Priority booking</li>
+        <li class="included">✓ Free hair spa (1/month)</li>
+        <li class="included">✓ Birthday special treatment</li>
+        <li class="included">✓ Product discounts (15%)</li>
+        <li class="not-included">✗ Personal stylist assigned</li>
+        <li class="not-included">✗ Free academy workshops</li>
+        <li class="not-included">✗ VIP lounge access</li>
+        </ul>
+        <a href="#contact" class="btn btn--outline btn--full" data-magnetic>
+        <span class="btn__text">Join Gold</span>
+        </a>
+    </div>
+
+    <!-- PLATINUM -->
+    <div class="membership__card membership__card--featured" data-reveal>
+        <div class="membership__card-featured-badge">Most Popular</div>
+        <div class="membership__card-header">
+        <span class="membership__card-tier">Platinum</span>
+        <div class="membership__card-price">
+            <span class="membership__card-currency">₹</span>
+            <span class="membership__card-amount" data-monthly="5999" data-annual="65,999">5,999</span>
+            <span class="membership__card-period">/month</span>
+        </div>
+        </div>
+        <ul class="membership__card-benefits">
+        <li class="included">✓ 25% off all services</li>
+        <li class="included">✓ Priority booking</li>
+        <li class="included">✓ Free hair spa (2/month)</li>
+        <li class="included">✓ Birthday special treatment</li>
+        <li class="included">✓ Product discounts (25%)</li>
+        <li class="included">✓ Personal stylist assigned</li>
+        <li class="included">✓ Free academy workshops</li>
+        <li class="included">✓ VIP lounge access</li>
+        </ul>
+        <a href="#contact" class="btn btn--primary btn--full" data-magnetic>
+        <span class="btn__text">Join Platinum</span>
+        <span class="btn__bg"></span>
+        </a>
+    </div>
+
+    <!-- ELITE BLACK -->
+    <div class="membership__card membership__card--elite" data-reveal>
+        <div class="membership__card-header">
+        <span class="membership__card-tier">Elite Black</span>
+        <div class="membership__card-price">
+            <span class="membership__card-currency">₹</span>
+            <span class="membership__card-amount" data-monthly="9999" data-annual="99,999">9,999</span>
+            <span class="membership__card-period">/month</span>
+        </div>
+        </div>
+        <ul class="membership__card-benefits">
+        <li class="included">✓ Unlimited 40% off services</li>
+        <li class="included">✓ Dedicated personal stylist</li>
+        <li class="included">✓ Free premium hair spa (4/month)</li>
+        <li class="included">✓ Complimentary academy masterclasses</li>
+        <li class="included">✓ VIP lounge + private cabin</li>
+        <li class="included">✓ Free premium products</li>
+        <li class="included">✓ Home service priority access</li>
+        <li class="included">✓ Exclusive event invitations</li>
+        </ul>
+        <a href="#contact" class="btn btn--primary btn--full" data-magnetic>
+        <span class="btn__text">Join Elite Black</span>
+        <span class="btn__bg"></span>
+        </a>
+    </div>
+
+    </div>
+    </div>
+    </section>
+
+
+  <!-- ========== 8. GALLERY ========== -->
+  <section class="gallery" id="gallery">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Visual Stories</span>
+        <h2 class="section-title">The <span class="gold-text">Gallery</span></h2>
+        <p class="section-subtitle">A glimpse into the URBANGLOW experience</p>
+      </div>
+      <div class="gallery__grid">
+        <div class="gallery__item gallery__item--tall" data-reveal>
+            <img src="images/image1.jpg" alt="Luxury Interior">
+            <div class="gallery__item-overlay">
+                <span>Luxury Interior</span>
+            </div>
+            </div>
+        <div class="gallery__item gallery__item--tall" data-reveal>
+          <img src="images/image2.jpg" alt="Gold Treatment">
+          <div class="gallery__item-overlay">
+            <span>Gold Treatment</span>
+          </div>
+        </div>
+        <div class="gallery__item gallery__item--tall" data-reveal>
+          <img src="images/image4.jpg" alt="Rose Gold Balayage">
+          <div class="gallery__item-overlay">
+            <span>Rose Gold Balayage</span>
+          </div>
+        </div>
+        <div class="gallery__item gallery__item--widegallery__item--tall" data-reveal>
+          <img src="images/image3.jpg" alt="Styling Station">
+          <div class="gallery__item-overlay">
+            <span>Styling Station</span>
+          </div>
+        </div>
+        <div class="gallery__item gallery__item--tall" data-reveal>
+          <img src="images/image5.jpg" alt="Bridal Suite">
+          <div class="gallery__item-overlay">
+            <span>Bridal Suite</span>
+          </div>
+        </div>
+        <div class="gallery__item gallery__item--tall" data-reveal>
+          <img src="images/image6.jpg" alt="Men's Lounge">
+          <div class="gallery__item-overlay">
+            <span>Men's Lounge</span>
+          </div>
+        </div>
+        <div class="gallery__item gallery__item--tall" data-reveal>
+          <img src="images/image7.jpg" alt="Academy Training">
+          <div class="gallery__item-overlay">
+            <span>Academy Training</span>
+          </div>
+        </div>
+        <div class="gallery__item gallery__item--tall" data-reveal>
+          <img src="images/image8.jpg" alt="Product Bar">
+          <div class="gallery__item-overlay">
+            <span>Product Bar</span>
+          </div>
+        </div>
+         <div class="gallery__item gallery__item--widegallery__item--tall" data-reveal>
+          <img src="images/image9.jpg" alt="Styling Station">
+          <div class="gallery__item-overlay">
+            <span>Styling Station</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 9. CONTACT ========== -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Get In Touch</span>
+        <h2 class="section-title">Visit <span class="gold-text">URBANGLOW</span></h2>
+        <p class="section-subtitle">We'd love to welcome you to our luxury space</p>
+      </div>
+      <div class="contact__grid">
+        <div class="contact__info" data-reveal>
+          <div class="contact__info-item">
+            <span class="contact__info-icon">📍</span>
+            <div>
+              <h4>Location</h4>
+              <p>Seawood Mall<br/>Nerul</p>
+            </div>
+          </div>
+          <div class="contact__info-item">
+            <span class="contact__info-icon">📞</span>
+            <div>
+              <h4>Phone</h4>
+              <p>+91 97521 46085</p>
+            </div>
+          </div>
+          <div class="contact__info-item">
+            <span class="contact__info-icon">✉</span>
+            <div>
+              <h4>Email</h4>
+              <p>hello@urbanglow.in</p>
+            </div>
+          </div>
+          <div class="contact__info-item">
+            <span class="contact__info-icon">🕐</span>
+            <div>
+              <h4>Hours</h4>
+              <p>Mon - Sat: 10:00 AM — 9:00 PM<br/>Sunday: 11:00 AM — 7:00 PM</p>
+            </div>
+          </div>
+          <a href="https://wa.me/919876543210?text=Hi%20URBANGLOW!%20I'd%20like%20to%20book%20an%20appointment." class="btn btn--whatsapp btn--full" data-magnetic target="_blank" rel="noopener">
+            <span class="btn__text">💬 Book via WhatsApp</span>
+            <span class="btn__bg"></span>
+          </a>
+        </div>
+        <div class="contact__form-wrap" data-reveal>
+          <form class="contact__form glass-panel" id="contactForm">
+            <div class="contact__form-row">
+              <input type="text" class="booking__input" placeholder="Full Name" required />
+              <input type="email" class="booking__input" placeholder="Email Address" required />
+            </div>
+            <input type="tel" class="booking__input" placeholder="Phone Number" required />
+            <select class="booking__input">
+              <option value="">Select Enquiry Type</option>
+              <option value="booking">Service Booking</option>
+              <option value="academy">Academy Admission</option>
+              <option value="membership">Membership</option>
+              <option value="bridal">Bridal Package</option>
+              <option value="other">Other</option>
+            </select>
+            <textarea class="booking__input booking__textarea" placeholder="Your Message" rows="4"></textarea>
+            <button type="submit" class="btn btn--primary btn--full" data-magnetic>
+              <span class="btn__text">Send Message</span>
+              <span class="btn__bg"></span>
+            </button>
+          </form>
+        </div>
+      </div>
+      <div class="contact__map" data-reveal>
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3888.0!2d77.607!3d12.972!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTLCsDU4JzIwLjAiTiA3N8KwMzYnMjUuMiJF!5e0!3m2!1sen!2sin!4v1600000000000!5m2!1sen!2sin"
+          width="100%" height="400" style="border:0; border-radius: 16px; filter: grayscale(1) invert(0.92) contrast(1.2);"
+          allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 10. FOOTER ========== -->
+  <footer class="footer" id="footer">
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <h2 class="footer__logo">URBAN<span class="gold-text">GLOW</span></h2>
+          <p class="footer__tagline">Luxury Beyond Style</p>
+          <p class="footer__desc">Premium luxury salon & internationally accredited hair academy, crafting confidence since 2019.</p>
+        </div>
+        <div class="footer__links-group">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#booking">Book Now</a></li>
+            <li><a href="#academy">Academy</a></li>
+            <li><a href="#membership">Membership</a></li>
+          </ul>
+        </div>
+        <div class="footer__links-group">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="#booking">Haircuts</a></li>
+            <li><a href="#booking">Colouring</a></li>
+            <li><a href="#booking">Keratin</a></li>
+            <li><a href="#booking">Bridal</a></li>
+          </ul>
+        </div>
+        <div class="footer__links-group">
+          <h4>Connect</h4>
+          <div class="footer__socials">
+            <a href="#" class="footer__social" data-magnetic aria-label="Instagram">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5"/></svg>
+            </a>
+            <a href="#" class="footer__social" data-magnetic aria-label="Facebook">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+            </a>
+            <a href="#" class="footer__social" data-magnetic aria-label="YouTube">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22.54 6.42a2.78 2.78 0 00-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 00-1.94 2A29 29 0 001 12a29 29 0 00.46 5.58A2.78 2.78 0 003.4 19.6C5.12 20 12 20 12 20s6.88 0 8.6-.46a2.78 2.78 0 001.94-2A29 29 0 0023 12a29 29 0 00-.46-5.58z"/><polygon points="9.75,15.02 15.5,12 9.75,8.98"/></svg>
+            </a>
+            <a href="#" class="footer__social" data-magnetic aria-label="Pinterest">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.08 2.46 7.58 5.97 9.12-.08-.72-.16-1.84.03-2.63l1.1-4.68s-.28-.56-.28-1.39c0-1.3.76-2.28 1.7-2.28.8 0 1.18.6 1.18 1.32 0 .8-.51 2-.78 3.12-.22.94.47 1.7 1.4 1.7 1.68 0 2.97-1.77 2.97-4.33 0-2.26-1.63-3.84-3.95-3.84-2.69 0-4.27 2.02-4.27 4.1 0 .81.31 1.69.7 2.16.08.09.09.17.07.26l-.26 1.07c-.04.17-.14.21-.32.13-1.18-.55-1.92-2.28-1.92-3.67 0-2.98 2.17-5.73 6.25-5.73 3.28 0 5.83 2.34 5.83 5.46 0 3.26-2.05 5.88-4.9 5.88-.96 0-1.86-.5-2.17-1.08l-.59 2.25c-.21.82-.78 1.84-1.17 2.46.88.27 1.81.42 2.78.42 5.52 0 10-4.48 10-10S17.52 2 12 2z"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p>&copy; 2024 URBANGLOW. All rights reserved. Crafted with ✦ in India.</p>
+        <div class="footer__bottom-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Sound toggle (optional) -->
+  <button class="sound-toggle" id="soundToggle" aria-label="Toggle Sound">
+    <svg class="sound-on" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 010 14.14M15.54 8.46a5 5 0 010 7.07"/></svg>
+    <svg class="sound-off" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="display:none;"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+  </button>
+
+  <!-- GSAP + ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
