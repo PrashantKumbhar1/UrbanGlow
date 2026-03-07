@@ -486,7 +486,6 @@ gsap.registerPlugin(ScrollTrigger);
         }
       }
     );
-    initScrollAnimations();
   });
 
 
@@ -557,19 +556,22 @@ if (toggle) {
     });
 
     // Reveal elements
-    gsap.utils.toArray('[data-reveal]').forEach((el, i) => {
-      gsap.from(el, {
-        y: 60,
-        opacity: 0,
+    gsap.utils.toArray("[data-reveal]").forEach((el) => {
+    gsap.fromTo(
+        el,
+        { opacity: 0, y: 60 },
+        {
+        opacity: 1,
+        y: 0,
         duration: 1,
-        ease: 'expo.out',
-        delay: (i % 3) * 0.15,
+        ease: "power3.out",
         scrollTrigger: {
-          trigger: el,
-          start: 'top 88%',
-          toggleActions: 'play none none none',
-        },
-      });
+            trigger: el,
+            start: "top 85%",
+            toggleActions: "play none none reverse"
+        }
+        }
+    );
     });
 
     // Brand heading
@@ -652,7 +654,7 @@ if (toggle) {
         },
       });
     });
-    
+
     // ===== GALLERY PARALLAX =====
     gsap.utils.toArray('.gallery__item img').forEach((img) => {
 
@@ -973,45 +975,6 @@ if (toggle) {
     }, 3000);
   }
 
-    // ===== MEMBERSHIP TOGGLE FIXED =====
-    document.addEventListener("DOMContentLoaded", function () {
-
-    const toggle = document.getElementById("membershipToggle");
-    const labels = document.querySelectorAll(".membership__toggle-label");
-    const prices = document.querySelectorAll(".membership__card-amount");
-    const periods = document.querySelectorAll(".membership__card-period");
-
-    if (!toggle) return;
-
-    toggle.addEventListener("click", function () {
-
-        const isAnnual = toggle.classList.toggle("annual");
-
-        // Update label highlight
-        labels.forEach(label => {
-        label.classList.remove("active");
-        if (label.dataset.period === (isAnnual ? "annual" : "monthly")) {
-            label.classList.add("active");
-        }
-        });
-
-        // Update prices
-        prices.forEach(price => {
-        const monthly = price.getAttribute("data-monthly");
-        const annual = price.getAttribute("data-annual");
-
-        price.textContent = isAnnual ? annual : monthly;
-        });
-
-        // Update period text
-        periods.forEach(period => {
-        period.textContent = isAnnual ? "/year" : "/month";
-        });
-
-    });
-
-    });
-
   // ====== CONTACT FORM ======
   function initContactForm() {
     const form = document.getElementById('contactForm');
@@ -1070,23 +1033,24 @@ if (toggle) {
     }
   }
 
-  // ====== SOUND TOGGLE ======
   function initSoundToggle() {
-    const btn = document.getElementById('soundToggle');
-    let soundEnabled = false;
+    const soundToggle = document.querySelector('.sound-toggle');
 
-    btn.addEventListener('click', () => {
-      soundEnabled = !soundEnabled;
-      btn.querySelector('.sound-on').style.display = soundEnabled ? 'block' : 'none';
-      btn.querySelector('.sound-off').style.display = soundEnabled ? 'none' : 'block';
+    if(soundToggle){
+      soundToggle.addEventListener('click', () => {
+        let soundEnabled = document.body.dataset.soundEnabled !== 'true';
+        document.body.dataset.soundEnabled = soundEnabled;
+        soundToggle.querySelector('.sound-on').style.display = soundEnabled ? 'block' : 'none';
+        soundToggle.querySelector('.sound-off').style.display = soundEnabled ? 'none' : 'block';
 
-      if (soundEnabled) {
-        // Placeholder for ambient sound
-        showToast('🔊 Ambient sounds enabled');
-      } else {
-        showToast('🔇 Sounds muted');
-      }
-    });
+        if (soundEnabled) {
+          // Placeholder for ambient sound
+          showToast('🔊 Ambient sounds enabled');
+        } else {
+          showToast('🔇 Sounds muted');
+        }
+      });
+    }
   }
 
   // ====== RESIZE HANDLER ======
@@ -1100,8 +1064,35 @@ if (toggle) {
     });
   }
 
+function initThemeToggle() {
+  const themeToggle = document.getElementById("themeToggle");
+  const mobileThemeBtn = document.getElementById("mobileThemeToggle");
+  const html = document.documentElement;
+
+  function toggleTheme() {
+    const isLight = html.getAttribute("data-theme") === "light";
+
+    if (isLight) {
+      html.removeAttribute("data-theme");
+      localStorage.setItem("theme", "dark");
+    } else {
+      html.setAttribute("data-theme", "light");
+      localStorage.setItem("theme", "light");
+    }
+  }
+
+  if (themeToggle) {
+    themeToggle.addEventListener("click", toggleTheme);
+  }
+
+  if (mobileThemeBtn) {
+    mobileThemeBtn.addEventListener("click", toggleTheme);
+  }
+}
+
   // ====== INITIALIZATION ======
   function init() {
+    initThemeToggle();
     initPreloader();
     initThreeScene();
     initCursor();
@@ -1110,7 +1101,6 @@ if (toggle) {
     initScrollAnimations();
     initComparisonSliders();
     initBookingSystem();
-    initMembershipToggle();
     initContactForm();
     initSmoothScroll();
     initParallax();
